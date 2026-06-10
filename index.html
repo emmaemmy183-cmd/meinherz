@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Für Jeremy ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  color:white;
+  background:
+    radial-gradient(circle at top left,#ff4f9a55,transparent 35%),
+    radial-gradient(circle at top right,#7b2cff55,transparent 35%),
+    linear-gradient(180deg,#12000b,#050006 70%);
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:url("https://www.transparenttextures.com/patterns/stardust.png");
+  opacity:.25;
+  pointer-events:none;
+}
+.hearts{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
+}
+.heart{
+  position:absolute;
+  bottom:-40px;
+  animation:floatUp linear forwards;
+  opacity:.8;
+}
+@keyframes floatUp{
+  to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+main{
+  position:relative;
+  z-index:2;
+  max-width:1000px;
+  margin:auto;
+  padding:22px;
+}
+section{
+  margin:26px 0;
+  padding:28px;
+  border-radius:30px;
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(18px);
+  box-shadow:0 0 40px rgba(255,79,154,.18);
+}
+.hero{
+  min-height:80vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+h1{
+  font-size:clamp(42px,8vw,82px);
+  margin:0;
+  text-shadow:0 0 30px #ff4f9a;
+}
+h2{
+  color:#ffabd0;
+  margin-top:0;
+}
+p{
+  color:#ffe3f0;
+  line-height:1.7;
+  font-size:17px;
+}
+.small{
+  color:#ffc1dc;
+}
+.glow{
+  color:white;
+  text-shadow:0 0 18px #ff4f9a;
+}
+.countdown{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+}
+.box{
+  text-align:center;
+  padding:20px 10px;
+  border-radius:22px;
+  background:linear-gradient(135deg,rgba(255,79,154,.22),rgba(123,44,255,.18));
+}
+.num{
+  font-size:34px;
+  font-weight:bold;
+}
+.label{
+  color:#ffc1dc;
+  font-size:13px;
+}
+.timeline,.cards{
+  display:grid;
+  gap:14px;
+}
+.item,.card{
+  padding:18px;
+  border-radius:20px;
+  background:rgba(255,255,255,.09);
+  border-left:4px solid #ff4f9a;
+}
+.cards{
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+}
+button{
+  border:none;
+  border-radius:999px;
+  padding:15px 24px;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  background:linear-gradient(135deg,#ff4f9a,#ff1744,#7b2cff);
+  box-shadow:0 0 25px rgba(255,79,154,.45);
+  transition:.2s;
+}
+button:hover{transform:scale(1.05)}
+#message{
+  margin-top:20px;
+  padding:22px;
+  border-radius:24px;
+  background:rgba(255,79,154,.16);
+  min-height:100px;
+  font-size:20px;
+  color:white;
+  text-align:center;
+  box-shadow:inset 0 0 25px rgba(255,255,255,.08);
+}
+input{
+  padding:15px;
+  border:none;
+  border-radius:999px;
+  width:100%;
+  max-width:320px;
+  text-align:center;
+  outline:none;
+}
+#secretMessage{
+  display:none;
+  margin-top:18px;
+  padding:20px;
+  border-radius:22px;
+  background:rgba(255,79,154,.18);
+}
+.musicbar{
+  position:fixed;
+  right:15px;
+  bottom:15px;
+  z-index:10;
+  background:rgba(0,0,0,.5);
+  padding:12px;
+  border-radius:999px;
+  backdrop-filter:blur(12px);
+}
+footer{
+  text-align:center;
+  color:#ffb8d7;
+  padding:30px;
+}
+@media(max-width:650px){
+  .countdown{grid-template-columns:repeat(2,1fr)}
+  section{padding:22px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="musicbar">
+  <button onclick="toggleMusic()">🎵 Musik</button>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="halley.mp3" type="audio/mpeg">
+</audio>
+<script>
+window.addEventListener("load", () => {
+  const music = document.getElementById("bgMusic");
+  music.play().catch(() => {
+    console.log("Autoplay wurde vom Browser blockiert.");
+  });
+});
+</script>
+<main>
+
+<section class="hero">
+  <h1>Für Jeremy ❤️</h1>
+  <p class="glow">Unsere kleine Website. Nur für uns.</p>
+  <p>
+    Ich weiß nicht mal wie ich das erklären soll, aber seit du da bist,
+    fühlt sich alles anders an. So richtig. So warm. So du.
+  </p>
+  <button onclick="document.getElementById('miss').scrollIntoView()">Drück mich ❤️</button>
+</section>
+
+<section>
+  <h2>⏳ Noch bis Montag 12 Uhr</h2>
+  <p>Dann sehe ich dich endlich wieder und ich schwöre, ich halte das bis dahin irgendwie aus 😭</p>
+  <div class="countdown">
+    <div class="box"><div class="num" id="days">0</div><div class="label">Tage</div></div>
+    <div class="box"><div class="num" id="hours">0</div><div class="label">Stunden</div></div>
+    <div class="box"><div class="num" id="minutes">0</div><div class="label">Minuten</div></div>
+    <div class="box"><div class="num" id="seconds">0</div><div class="label">Sekunden</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>📖 Unsere Story</h2>
+  <div class="timeline">
+    <div class="item">Dating App — und dann kamst einfach du.</div>
+    <div class="item">Sleep Call — und ich wollte nicht mehr auflegen.</div>
+    <div class="item">Nächster Tag Treffen — ich war so nervös, aber es war direkt schön.</div>
+    <div class="item">Wahrheit oder Pflicht — nur damit es irgendwie zum ersten Kuss kommt, aber wir beide waren shy 😭</div>
+    <div class="item">Dann zusammengekommen — weil es sich einfach richtig angefühlt hat.</div>
+  </div>
+</section>
+
+<section>
+  <h2>📸 Unsere Momente</h2>
+  <div class="cards">
+    <div class="card">🍣 Sushi bestellt</div>
+    <div class="card">🫂 Kuscheln</div>
+    <div class="card">💋 Unser erster Kuss</div>
+    <div class="card">😭 Der Obdachlose mit der Unterhose</div>
+    <div class="card">🌙 Sleep Calls</div>
+    <div class="card">❤️ Dieses Gefühl, dass alles passt</div>
+  </div>
+</section>
+
+<section id="miss">
+  <h2>💌 Drück das, wenn du mich vermisst</h2>
+  <p>Jeder Klick ist anders. So bisschen wie ich, wenn ich dich vermisse: emotional, dramatisch, aber cute.</p>
+  <button onclick="randomMessage()">Drück mich, wenn du mich vermisst</button>
+  <div id="message">Hier kommt gleich eine Nachricht für dich ❤️</div>
+</section>
+
+<section>
+  <h2>❤️ Liebesbrief</h2>
+  <p>
+    Jeremy, ich liebe dich wirklich sehr. Ich weiß, wir kennen uns noch nicht lange,
+    aber es fühlt sich nicht falsch an. Es fühlt sich an als hätte mein Herz einfach gesagt:
+    ja, der ist es.
+  </p>
+  <p>
+    Ich vermisse dich unnormal. Ich will dich 24/7 bei mir haben, mit dir kuscheln,
+    mit dir lachen, mit dir reden, mit dir einfach existieren. Du bist mein Lieblingsmensch,
+    mein Zuhause-Gefühl und mein ein und alles.
+  </p>
+</section>
+
+<section>
+  <h2>🔐 Geheime Nachricht</h2>
+  <p>Passwort ist nur für dich.</p>
+  <input id="password" type="password" placeholder="Passwort">
+  <br><br>
+  <button onclick="checkPassword()">Öffnen</button>
+
+  <div id="secretMessage">
+    <h2>Für dich, Jeremy ❤️</h2>
+    <p>
+      Ich will nicht perfekt sein, ich will einfach echt mit dir sein.
+      Ich will, dass du weißt: du bist mir wichtig. Nicht so bisschen.
+      Sondern richtig. Ich liebe dich und ich bin so froh, dass es dich gibt.
+    </p>
+  </div>
+</section>
+
+<footer>
+  Made with love, Drama und ganz vielen Herzen für Jeremy ❤️
+</footer>
+
+</main>
+
+<script>
+// Countdown
+const nextMeetDate = new Date("2026-06-15T12:00:00");
+
+function updateCountdown(){
+  const now = new Date();
+  const diff = nextMeetDate - now;
+
+  if(diff <= 0){
+    document.querySelector(".countdown").innerHTML = "<h2>Heute sehen wir uns endlich ❤️</h2>";
+    return;
+  }
+
+  document.getElementById("days").textContent = Math.floor(diff/(1000*60*60*24));
+  document.getElementById("hours").textContent = Math.floor((diff/(1000*60*60))%24);
+  document.getElementById("minutes").textContent = Math.floor((diff/(1000*60))%60);
+  document.getElementById("seconds").textContent = Math.floor((diff/1000)%60);
+}
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+
+const part1 = [
+"Jeremy, ich vermisse dich gerade so sehr",
+"Ich will dich einfach bei mir haben",
+"Ich schwöre, ohne dich fühlt sich alles komisch an",
+"Ich denke gerade wieder an dich",
+"Ich brauche gerade einfach deine Nähe",
+"Ich will gerade nur in deinen Armen liegen",
+"Ich kann nicht erklären wie sehr du mir fehlst",
+"Gerade fühlt es sich wieder wie Liebeskummer an",
+"Ich will dich 24/7 bei mir haben",
+"Du bist mein ein und alles",
+"Ich schaue schon wieder auf mein Handy wegen dir",
+"Ich denke die ganze Zeit an unser letztes Treffen",
+"Ich vermisse dein Lächeln gerade",
+"Ich würde gerade alles für eine Umarmung von dir geben",
+"Du fehlst mir mehr als du denkst",
+"Ich will einfach nur neben dir sitzen",
+"Es ist komisch wenn du nicht hier bist",
+"Ich habe schon wieder Sehnsucht nach dir",
+"Du gehst mir einfach nicht aus dem Kopf",
+"Ich wünsche mir gerade dass du hier wärst"
+];
+
+const part2 = [
+"weil du mir dieses Zuhause-Gefühl gibst",
+"weil sich mit dir alles richtig anfühlt",
+"weil du nicht irgendwer bist",
+"weil ich bei dir einfach weich werde",
+"weil ich deine Nähe so sehr liebe",
+"weil ich unsere kleinen Momente vermisse",
+"weil ich mit dir lachen, kuscheln und reden will",
+"weil sogar schreiben nicht reicht",
+"weil Montag mir gerade viel zu weit weg ist",
+"weil ich dich wirklich über alles liebe",
+"weil du mein Lieblingsmensch bist",
+"weil du mich glücklich machst",
+"weil ich mich bei dir sicher fühle",
+"weil alles schöner ist wenn du da bist",
+"weil du mein Herz schneller schlagen lässt",
+"weil du mich verstehst",
+"weil ich mit dir einfach ich selbst sein kann",
+"weil ich unsere Zeit zusammen liebe",
+"weil du mir so wichtig geworden bist",
+"weil du etwas Besonderes für mich bist"
+];
+
+const part3 = [
+"komm bitte kurz her in Gedanken ❤️",
+"ich will dich einfach festhalten.",
+"ich liebe dich, wirklich.",
+"du bist mein Lieblingsmensch.",
+"ich vermisse dich unnormal.",
+"ich will nur dich.",
+"du bist mein Herz.",
+"ich bin so froh, dass es dich gibt.",
+"unsere Story hat gerade erst angefangen.",
+"bis Montag halte ich irgendwie durch 😭",
+"du bedeutest mir alles.",
+"ich denke gerade an unseren ersten Kuss.",
+"ich zähle die Tage bis ich dich sehe.",
+"du machst mein Leben schöner.",
+"ich hoffe du denkst gerade auch an mich.",
+"du bist mein Zuhause.",
+"ich könnte dich stundenlang anschauen.",
+"ich freue mich schon auf unser Wiedersehen.",
+"du fehlst mir gerade echt sehr.",
+"du bist das Beste was mir passiert ist."
+];
+
+
+function randomMessage(){
+  const a = part1[Math.floor(Math.random()*part1.length)];
+  const b = part2[Math.floor(Math.random()*part2.length)];
+  const c = part3[Math.floor(Math.random()*part3.length)];
+
+  document.getElementById("message").innerHTML = a + ", " + b + "…<br><br><b>" + c + "</b>";
+  burstHearts();
+}
+
+
+// Passwort
+function checkPassword(){
+  const password = document.getElementById("password").value.toLowerCase();
+  if(password === "jeremy"){
+    document.getElementById("secretMessage").style.display = "block";
+  }else{
+    alert("Falsches Passwort 😭");
+  }
+}
+
+
+// Musik
+let playing = false;
+function toggleMusic(){
+  const music = document.getElementById("bgMusic");
+  if(!playing){
+    music.play();
+    playing = true;
+  }else{
+    music.pause();
+    playing = false;
+  }
+}
+
+
+// Herzen Animation
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.textContent = Math.random() > .5 ? "❤️" : "💗";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = Math.random()*22 + 14 + "px";
+  heart.style.animationDuration = Math.random()*5 + 5 + "s";
+  document.getElementById("hearts").appendChild(heart);
+
+  setTimeout(()=>heart.remove(),10000);
+}
+setInterval(createHeart,350);
+
+function burstHearts(){
+  for(let i=0;i<18;i++){
+    setTimeout(createHeart,i*40);
+  }
+}
+</script>
+
+</body>
+</html>
